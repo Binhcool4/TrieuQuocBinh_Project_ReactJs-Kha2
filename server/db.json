@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Nguyễn Văn",
+      "lastName": "A",
+      "email": "nguyenvana@gmail.com",
+      "password": "123456789"
+    }
+  ],
+  "categories": [
+    {
+      "id": "DM001",
+      "name": "Quần áo",
+      "status": "Đang hoạt động",
+      "createdAt": "2025-10-09T16:40:10.197Z"
+    },
+    {
+      "id": "DM003",
+      "name": "Giày dép",
+      "status": "Đang hoạt động",
+      "createdAt": "2025-10-09T17:43:14.461Z"
+    },
+    {
+      "id": "DM004",
+      "name": "Thời trang nam",
+      "status": "Ngừng hoạt động",
+      "createdAt": "2025-10-09T17:43:38.445Z"
+    },
+    {
+      "id": "DM005",
+      "name": "Thời trang nữ",
+      "status": "Ngừng hoạt động",
+      "createdAt": "2025-10-09T17:44:11.078Z"
+    },
+    {
+      "id": "DM002",
+      "name": "Kính mắt",
+      "status": "Ngừng hoạt động",
+      "createdAt": "2025-10-10T00:35:58.263Z"
+    },
+    {
+      "id": "DM006",
+      "name": "Hoa quả",
+      "status": "Đang hoạt động",
+      "createdAt": "2025-10-10T00:36:20.688Z"
+    },
+    {
+      "id": "DM007",
+      "name": "Rau",
+      "status": "Đang hoạt động",
+      "createdAt": "2025-10-12T16:18:50.074Z"
+    }
+  ]
+}
