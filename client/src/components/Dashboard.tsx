@@ -11,6 +11,7 @@ import Avatar from "@mui/material/Avatar";
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import avatar from "../assets/Ellipse 6.png";
 import CategoryPage from "./CategoryPage";
+import ProductPage from "./ProductPage"; // Thêm import ProductPage
 import Typography from "@mui/material/Typography";
 
 export default function DashboardLayout() {
@@ -18,7 +19,7 @@ export default function DashboardLayout() {
     const [active, setActive] = useState("Danh mục");
     const [showLogout, setShowLogout] = useState(false);
 
-    // Check authentication status
+    // Kiểm tra trạng thái xác thực
     useEffect(() => {
         const isAuthenticated = localStorage.getItem("isAuthenticated");
         if (isAuthenticated !== "true") {
@@ -92,9 +93,12 @@ export default function DashboardLayout() {
                 <main className="p-6">
                     {active === "Danh mục" ? (
                         <CategoryPage />
+                    ) : active === "Sản phẩm" ? (
+                        <ProductPage /> // Hiển thị ProductPage khi active là "Sản phẩm"
                     ) : (
                         <Typography variant="h5" gutterBottom>
                             <b>{active}</b>
+                            <p>Đang phát triển</p>
                         </Typography>
                     )}
                 </main>

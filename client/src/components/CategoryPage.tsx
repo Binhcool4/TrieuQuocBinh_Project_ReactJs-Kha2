@@ -53,7 +53,7 @@ export default function CategoryPage() {
     const [totalPages, setTotalPages] = useState(1);
     const itemsPerPage = 5;
 
-    // Check authentication status
+    // Kiểm tra trạng thái xác thực
     useEffect(() => {
         const isAuthenticated = localStorage.getItem("isAuthenticated");
         if (isAuthenticated !== "true") {
@@ -61,7 +61,7 @@ export default function CategoryPage() {
         }
     }, [navigate]);
 
-    // Fetch categories from db.json
+    // Lấy danh sách danh mục từ db.json
     useEffect(() => {
         const fetchCategories = async () => {
             try {
@@ -69,14 +69,14 @@ export default function CategoryPage() {
                 setCategories(response.data);
                 setTotalPages(Math.ceil(response.data.length / itemsPerPage));
             } catch (err) {
-                console.error("Error fetching categories:", err);
+                console.error("Lỗi khi lấy danh mục:", err);
                 toast.error("Lỗi khi tải danh mục, vui lòng kiểm tra server JSON (db.json).");
             }
         };
         fetchCategories();
     }, []);
 
-    // Filter and sort categories
+    // Lọc và sắp xếp danh mục
     const filteredAndSorted = categories
         .filter((c) => {
             const matchSearch = c.name.toLowerCase().includes(search.toLowerCase());
@@ -85,21 +85,24 @@ export default function CategoryPage() {
         })
         .sort((a, b) => {
             if (sortBy === "name") {
-                return a.name.localeCompare(b.name); // Ascending order
+                return a.name.localeCompare(b.name); // Sắp xếp theo thứ tự tăng dần
             } else {
-                return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(); // Ascending order
+                return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(); // Sắp xếp theo thứ tự tăng dần
             }
         });
-
+    //Đảo ngược phân trang
+    //         const paginatedCategories = filteredAndSorted
+    //   .slice((page - 1) * itemsPerPage, page * itemsPerPage)
+    //   .reverse();
     const paginatedCategories = filteredAndSorted.slice(
         (page - 1) * itemsPerPage,
         page * itemsPerPage
     );
 
-    // Add new category
+    // Thêm danh mục mới
     const handleAdd = async (newCat: Category) => {
         try {
-            // Check duplicates before post
+            // Kiểm tra trùng lặp trước khi thêm
             const idCheck = await axios.get(`http://localhost:3000/categories?id=${newCat.id}`);
             if (idCheck.data.length > 0) {
                 toast.error("Mã danh mục đã tồn tại!");
@@ -121,16 +124,16 @@ export default function CategoryPage() {
             toast.success("Thêm mới danh mục thành công!");
             return true;
         } catch (err) {
-            console.error("Error adding category:", err);
+            console.error("Lỗi khi thêm danh mục:", err);
             toast.error("Lỗi khi thêm danh mục, vui lòng kiểm tra lại server JSON (db.json).");
             return false;
         }
     };
 
-    // Update category
+    // Cập nhật danh mục
     const handleEdit = async (updated: Category) => {
         try {
-            // Check name duplicate (exclude self)
+            // Kiểm tra trùng tên (trừ danh mục hiện tại)
             const nameCheck = await axios.get(`http://localhost:3000/categories?name=${updated.name}`);
             if (nameCheck.data.length > 0 && nameCheck.data[0].id !== updated.id) {
                 toast.error("Tên danh mục đã tồn tại!");
@@ -143,13 +146,13 @@ export default function CategoryPage() {
             toast.success("Cập nhật danh mục thành công!");
             return true;
         } catch (err) {
-            console.error("Error updating category:", err);
+            console.error("Lỗi khi cập nhật danh mục:", err);
             toast.error("Lỗi khi cập nhật danh mục, vui lòng kiểm tra lại server JSON (db.json).");
             return false;
         }
     };
 
-    // Initiate delete with confirmation
+    // Khởi tạo xóa với xác nhận
     const initiateDelete = (id: string) => {
         if (categories.length === 1) {
             toast.error("Không thể xóa danh mục này vì đây là danh mục duy nhất!");
@@ -159,7 +162,7 @@ export default function CategoryPage() {
         setOpenDelete(true);
     };
 
-    // Delete category
+    // Xóa danh mục
     const handleDelete = async () => {
         if (!deleteCategoryId) return;
 
@@ -170,7 +173,7 @@ export default function CategoryPage() {
             setTotalPages(Math.ceil(response.data.length / itemsPerPage));
             toast.success("Xóa danh mục thành công!");
         } catch (err) {
-            console.error("Error deleting category:", err);
+            console.error("Lỗi khi xóa danh mục:", err);
             toast.error("Lỗi khi xóa danh mục, vui lòng kiểm tra lại server JSON (db.json).");
         } finally {
             setOpenDelete(false);
@@ -181,7 +184,7 @@ export default function CategoryPage() {
     return (
         <Box className="p-6">
             <ToastContainer />
-            {/* Header and Toolbar */}
+            {/* Tiêu đề và thanh công cụ */}
             <Box className="flex justify-between items-center mb-4">
                 <Typography variant="h5" gutterBottom>
                     <b>Danh mục</b>
@@ -232,7 +235,7 @@ export default function CategoryPage() {
                 />
             </Box>
 
-            {/* Category Table */}
+            {/* Bảng danh mục */}
             <TableContainer component={Paper}>
                 <Table>
                     <TableHead>
@@ -284,7 +287,7 @@ export default function CategoryPage() {
                 </Table>
             </TableContainer>
 
-            {/* Pagination */}
+            {/* Phân trang */}
             <Box className="flex justify-center mt-4">
                 <Pagination
                     count={totalPages}
@@ -296,14 +299,14 @@ export default function CategoryPage() {
                 />
             </Box>
 
-            {/* Add Category Dialog */}
+            {/* Hộp thoại thêm danh mục */}
             <AddCategoryDialog
                 open={openAdd}
                 onClose={() => setOpenAdd(false)}
                 onSubmit={handleAdd}
             />
 
-            {/* Edit Category Dialog */}
+            {/* Hộp thoại chỉnh sửa danh mục */}
             {editData && (
                 <EditCategoryDialog
                     open={openEdit}
@@ -313,7 +316,7 @@ export default function CategoryPage() {
                 />
             )}
 
-            {/* Delete Confirmation Dialog */}
+            {/* Hộp thoại xác nhận xóa */}
             <Dialog open={openDelete} onClose={() => setOpenDelete(false)}>
                 <DialogTitle>Xác nhận xóa danh mục</DialogTitle>
                 <DialogContent>
@@ -330,7 +333,7 @@ export default function CategoryPage() {
     );
 }
 
-// Add Category Dialog
+// Hộp thoại thêm danh mục
 function AddCategoryDialog({
     open,
     onClose,
@@ -338,7 +341,7 @@ function AddCategoryDialog({
 }: {
     open: boolean;
     onClose: () => void;
-    onSubmit: (c: Category) => Promise<boolean>; // Returns true if success
+    onSubmit: (c: Category) => Promise<boolean>; // Trả về true nếu thành công
 }) {
     const [id, setId] = useState("");
     const [name, setName] = useState("");
@@ -361,9 +364,15 @@ function AddCategoryDialog({
         setErrors(newErrors);
         if (!valid) return;
 
-        const newCat = { id, name, status: status as Category["status"], createdAt: "" }; // createdAt added in handleAdd
+        const newCat = { id, name, status: status as Category["status"], createdAt: "" }; // createdAt được thêm trong handleAdd
         const success = await onSubmit(newCat);
-        if (success) onClose();
+        if (success) {
+            setId("");
+            setName("");
+            setStatus("Đang hoạt động");
+            setErrors({ id: "", name: "" });
+            onClose();
+        }
     };
 
     return (
@@ -415,7 +424,7 @@ function AddCategoryDialog({
     );
 }
 
-// Edit Category Dialog
+// Hộp thoại chỉnh sửa danh mục
 function EditCategoryDialog({
     open,
     onClose,
@@ -425,7 +434,7 @@ function EditCategoryDialog({
     open: boolean;
     onClose: () => void;
     data: Category;
-    onSubmit: (c: Category) => Promise<boolean>; // Returns true if success
+    onSubmit: (c: Category) => Promise<boolean>; // Trả về true nếu thành công
 }) {
     const [name, setName] = useState(data.name);
     const [status, setStatus] = useState(data.status);

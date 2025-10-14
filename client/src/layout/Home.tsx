@@ -80,6 +80,19 @@ export default function Home() {
     const toggleLike = (id: number) =>
         setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, liked: !p.liked } : p)));
 
+    // Kiểm tra trạng thái đăng nhập trước khi chuyển đến trang login
+    const handleLoginClick = () => {
+        const isAuthenticated = localStorage.getItem("isAuthenticated");
+        if (isAuthenticated === "true") {
+            if (window.confirm("Bạn đã đăng nhập. Bạn có muốn đăng xuất và quay lại trang đăng nhập không?")) {
+                localStorage.removeItem("isAuthenticated");
+                navigate("/login");
+            }
+        } else {
+            navigate("/login");
+        }
+    };
+
     return (
         <div className="min-h-screen bg-gray-50 text-gray-800">
             {/* === NAVBAR === */}
@@ -113,7 +126,7 @@ export default function Home() {
                                 <ShoppingCart />
                             </Badge>
                         </IconButton>
-                        <IconButton onClick={() => navigate("/login")}>
+                        <IconButton onClick={handleLoginClick}> {/* Sử dụng hàm handleLoginClick */}
                             <Badge color="error">
                                 <PermIdentityIcon />
                             </Badge>
@@ -237,7 +250,7 @@ export default function Home() {
             </div>
 
             {/* === FOOTER === */}
-            <footer className="bg-black text-gray-400  ">
+            <footer className="bg-black text-gray-400 ">
                 <div>
                     <img src={banner2} alt="" className="w-[100%]" />
                 </div>

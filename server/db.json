@@ -51,5 +51,33 @@
       "status": "Đang hoạt động",
       "createdAt": "2025-10-12T16:18:50.074Z"
     }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "product_code": "SP001",
+      "product_name": "Táo",
+      "category_id": 1,
+      "stock": 10,
+      "price": 1200000,
+      "discount": 0,
+      "image": "https://example.com/image.jpg",
+      "status": "ACTIVE",
+      "description": "Táo nháp khâu từ Mỹ",
+      "created_at": "2021-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "product_code": "SP002",
+      "product_name": "Cà chua",
+      "category_id": 2,
+      "stock": 100,
+      "price": 2100000,
+      "discount": 5,
+      "image": "https://example.com/image.jpg",
+      "status": "ACTIVE",
+      "description": "Cà chua nháp khâu từ Hà Lan",
+      "created_at": "2021-01-01T00:00:00.000Z"
+    }
   ]
 }

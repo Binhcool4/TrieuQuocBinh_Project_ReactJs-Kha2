@@ -5,6 +5,10 @@ import Dashboard from "../components/Dashboard";
 import Home from "../layout/Home";
 export const router = createBrowserRouter([
     {
+        path: "/",
+        element: <Home />
+    },
+    {
         path: "/dashboard",
         element: <Dashboard />
     },
@@ -16,8 +20,4 @@ export const router = createBrowserRouter([
         path: "/login",
         element: <Login />
     },
-    {
-        path: "/home",
-        element: <Home />
-    }
 ])
